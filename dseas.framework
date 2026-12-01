@@ -658,6 +658,10 @@
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(ancestor-or-self::*:rs[1]/@key)}</String>
+															</entry>
+															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-${xpath_eval(@type)}.xml</String>
 															</entry>
@@ -759,6 +763,10 @@
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
+															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@key)}</String>
+															</entry>
 															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-person.xml</String>
@@ -863,6 +871,10 @@
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@key)}</String>
+															</entry>
+															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-smallform.xml</String>
 															</entry>
@@ -966,6 +978,10 @@
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@key)}</String>
+															</entry>
+															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-place.xml</String>
 															</entry>
@@ -1068,6 +1084,10 @@
 													<field name="argValues">
 														<serializableOrderedMap>
 															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@key)}</String>
+															</entry>
+															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-org.xml</String>
 															</entry>
@@ -1139,6 +1159,10 @@
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
+															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@key)}</String>
+															</entry>
 															<entry>
 																<String>URL</String>
 																<String>${framework}/resources/lookup-bibl.xml</String>
@@ -4035,6 +4059,10 @@
 													</field>
 													<field name="argValues">
 														<serializableOrderedMap>
+															<entry>
+																<String>preselect</String>
+																<String>${xpath_eval(@target)}</String>
+															</entry>
 															<entry>
 																<String>attribute name</String>
 																<String>target</String>
