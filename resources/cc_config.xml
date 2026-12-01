@@ -64,6 +64,8 @@
             <item value="Rezension"/>
             <item value="Beilage"/>
             <item value="Serie"/>
+            <item value="Lyrik"/>
+            <item value="Erzählsammlung"/>
         </items>
     </valueProposals>
 
@@ -72,6 +74,8 @@
             <item value="Rezension"/>
             <item value="Beilage"/>
             <item value="Serie"/>
+            <item value="Falken"/>
+            <item value="40 Säulen"/>
         </items>
     </valueProposals>
     
