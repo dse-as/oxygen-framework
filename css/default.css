@@ -525,13 +525,39 @@ sourceDesc > bibl > bibl > title:after {
     font-size: 0.85em;
 }
 
+/* as correspAction date: exact (@when) or uncertain range (@notBefore/@notAfter) */
 sourceDesc > bibl > bibl > date {
 	content: 
         oxy_label(text, "${i18n(date_label)}: ", 
             styles, "@import 'labels.css';")
-        oxy_datePicker(columns, 17, edit , "@when", format, "yyyy-MM-dd", validateInput, false, fontInherit, true);
+        oxy_label(text, "${i18n(date-exact_label)}: ", styles, "font-weight: bold;width: 7em;")
+        oxy_datePicker(columns, 12, edit , "@when", format, "yyyy-MM-dd", validateInput, false, fontInherit, true)
+        "\A"
+        oxy_label(text, " ", styles, "width: 180px;")
+        oxy_label(text, "${i18n(date-notBefore_label)}: ", styles, "font-weight: bold;width: 7em;")
+        oxy_datePicker(columns, 12, edit , "@notBefore", format, "yyyy-MM-dd", validateInput, false, fontInherit, true)
+        oxy_label(text, " ${i18n(date-notAfter_label)}: ", styles, "font-weight: bold;")
+        oxy_datePicker(columns, 12, edit , "@notAfter", format, "yyyy-MM-dd", validateInput, false, fontInherit, true)
+        ;
     display: block;
     visibility: -oxy-collapse-text;
+}
+
+sourceDesc > bibl > bibl > date:after {
+	content:
+        oxy_editor(type, combo,
+                edit, "@type"
+                editable, false,
+                values, "source, conjecture",
+                labels, "Angabe aus Quelle, Ergänzte Angabe"
+                canRemoveValue,true,
+                fontInherit, true,
+                columns, 15
+            )
+        ;
+    display:block;
+    padding-top: 0.125em;
+    padding-left: 180px;
 }
 
 sourceDesc listBibl[type='related']:before {

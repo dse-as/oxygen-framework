@@ -95,7 +95,7 @@
                 <xsl:value-of select="."/>
                 <br/>
             </xsl:for-each>            
-            <xsl:for-each select=".//sourceDesc/bibl/bibl/date[@when or @from or @to]">
+            <xsl:for-each select=".//sourceDesc/bibl/bibl/date[@when or @notBefore or @notAfter or @from or @to]">
                 <xsl:value-of select="dseas:formatDateAttributes(.)"/>
                 <br/>
             </xsl:for-each>
@@ -192,7 +192,7 @@
             $id)[normalize-space()][1]))"/>
     </xsl:function>
 
-    <!-- formatDateAttributes: @when | @notBefore/@notAfter (letters) | @from/@to (smallforms);
+    <!-- formatDateAttributes: @when | @notBefore/@notAfter | @from/@to;
          conjectural dates in brackets -->
     <xsl:function name="dseas:formatDateAttributes" as="xs:string">
         <xsl:param name="date" as="element()*"/>

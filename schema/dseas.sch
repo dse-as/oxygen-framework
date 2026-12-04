@@ -379,10 +379,10 @@
 
     </pattern>
 
-    <!-- letter dates: exact (@when) or uncertain range (@notBefore/@notAfter, W3C precision yyyy, yyyy-mm, yyyy-mm-dd) -->
+    <!-- letter and smallform dates: exact (@when) or uncertain range (@notBefore/@notAfter, W3C precision yyyy, yyyy-mm, yyyy-mm-dd) -->
     <pattern id="letter-dates">
 
-        <rule context="tei:TEI[@type='dseas-letter']//tei:correspAction/tei:date">
+        <rule context="tei:TEI[@type='dseas-letter']//tei:correspAction/tei:date | tei:TEI[@type='dseas-smallform']//tei:sourceDesc/tei:bibl/tei:bibl/tei:date">
             <let name="when" value="string(@when)"/>
             <!-- range bounds padded to full dates: earliest day of @notBefore, latest day of @notAfter -->
             <let name="min" value="string(@notBefore) ! (if (matches(., '^\d{4}$')) then . || '-01-01' else if (matches(., '^\d{4}-\d\d$')) then . || '-01' else .)"/>
@@ -395,9 +395,9 @@
             <let name="slashMax" value="substring-after($when, '/') ! (if (matches(., '^\d\d$')) then substring($when, 1, 5) || . else .)"/>
 
             <report test="@when and (@notBefore or @notAfter)">A &lt;<name/>&gt; is either exact (@when) or a range (@notBefore/@notAfter), not both.</report>
-            <report test="@from or @to" sqf:fix="dateFromToRange">A letter date uses @notBefore/@notAfter for uncertain dates, not @from/@to (which denote a duration).</report>
+            <report test="@from or @to" sqf:fix="dateFromToRange">A date uses @notBefore/@notAfter for uncertain dates, not @from/@to (which denote a duration).</report>
             <report test="$min castable as xs:date and $max castable as xs:date and xs:date($min) gt xs:date($max)">@notBefore (<value-of select="@notBefore"/>) must not be later than @notAfter (<value-of select="@notAfter"/>).</report>
-            <report test="preceding-sibling::tei:date">A &lt;correspAction&gt; may contain only one &lt;<name/>&gt;. Encode alternatives as a range (@notBefore/@notAfter) and explain in a note.</report>
+            <report test="parent::tei:correspAction and preceding-sibling::tei:date">A &lt;correspAction&gt; may contain only one &lt;<name/>&gt;. Encode alternatives as a range (@notBefore/@notAfter) and explain in a note.</report>
             <report test="parent::tei:correspAction/@type='sent' and not(@when or @notBefore or @notAfter or @from or @to)" role="warning">The date of writing is missing (@when, or @notBefore/@notAfter).</report>
             <report test="$slashRange" sqf:fix="dateSlashRange">Invalid @when '<value-of select="$when"/>': encode uncertain periods as @notBefore/@notAfter.</report>
             <report test="matches($when, '[\[\]]')" sqf:fix="dateBrackets">Invalid @when '<value-of select="$when"/>': remove the brackets and mark the date with @type='conjecture'.</report>
