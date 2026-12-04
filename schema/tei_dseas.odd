@@ -62,6 +62,12 @@
         target="https://docs.annemarie-schwarzenbach.ch/editionsmodell">DSE-AS documentation</ref>. The source code of
         this customization is maintained at <ref target="https://github.com/dse-as/oxygen-framework"
         >github.com/dse-as/oxygen-framework</ref>.</p>
+
+      <p>This ODD defines structure only: modules, elements, content models, required attributes and closed value
+        lists. All rule-based checks (co-occurrence, identifier patterns, cross-file references, Quick Fixes) live in the
+        companion Schematron <ref target="dseas.sch">dseas.sch</ref>, which is associated with every file via
+        <code>xml-model</code>.</p>
+
       <schemaSpec ident="tei_dseas" start="TEI listEvent list" prefix="tei_" targetLang="en" docLang="en">
         
         <!-- header module: metadata, correspondence description, profiles, and language declarations -->
@@ -121,6 +127,24 @@
         
         <!-- change existing elements -->
 
+        <elementSpec ident="TEI" module="textstructure" mode="change">
+          <attList>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="dseas-letter"><desc>letter</desc></valItem>
+                <valItem ident="dseas-smallform"><desc>smallform</desc></valItem>
+              </valList>
+            </attDef>
+            <attDef ident="subtype" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="letter"><desc>letter (dseas-letter only)</desc></valItem>
+                <valItem ident="postcard"><desc>postcard (dseas-letter only)</desc></valItem>
+                <valItem ident="telegram"><desc>telegram (dseas-letter only)</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
         <elementSpec ident="add" module="core" mode="change">
           <attList>
             <attDef ident="place" mode="change" usage="req">
@@ -151,6 +175,8 @@
                 <valItem ident="overstrike"><desc>overstrike</desc></valItem>
               </valList>
             </attDef>
+            <attDef ident="type" mode="delete"/>
+            <attDef ident="subtype" mode="delete"/>
           </attList>
         </elementSpec>
         
@@ -169,7 +195,6 @@
               <elementRef key="head"/>
               <elementRef key="lg"/>
               <elementRef key="list"/>
-              <elementRef key="metamark"/>
               <elementRef key="milestone"/>
               <elementRef key="opener"/>
               <elementRef key="p"/>
@@ -290,7 +315,7 @@
             </attDef>
           </attList>
         </elementSpec>
-        
+
       </schemaSpec>
     </body>
   </text>

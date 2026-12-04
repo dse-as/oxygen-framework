@@ -24,8 +24,25 @@
             <assert test="contains($filename,@xml:id)">@xml:id must correspond to the filename (<xsl:value-of select="$filename"/>)</assert>
             <assert test="matches(@xml:id,$idRegex||'$')">The <name/> element needs '@xml:id' with the prefix '<xsl:value-of select="$type"/>_' followed by exactly 4 digits.</assert>
             
+            <!-- root profile: @subtype only on letters (warning while WIP), canonical @xml:base -->
+            <report test="@type = 'dseas-letter' and not(@subtype)" role="warning" sqf:fix="subtype-letter subtype-postcard subtype-telegram">A letter should have @subtype (letter, postcard or telegram).</report>
+            <report test="@type = 'dseas-smallform' and @subtype">A smallform must not have @subtype.</report>
+            <assert test="@xml:base = 'https://annemarie-schwarzenbach.ch/' || @xml:id || '#'">@xml:base must be 'https://annemarie-schwarzenbach.ch/<value-of select="@xml:id"/>#'.</assert>
+            
             <let name="pathRegex" value="$typePl||'/'||substring-after(@xml:id,'_') => substring(1,2)||'/'||@xml:id||'.xml'"/>
             <assert test="matches(document-uri(/),$pathRegex)">The file is not saved in the right location (<xsl:value-of select="$pathRegex"/>; current location: <xsl:value-of select="document-uri(/)"/>).</assert>
+            <sqf:fix id="subtype-letter">
+                <sqf:description><sqf:title>Set @subtype='letter'</sqf:title></sqf:description>
+                <sqf:add node-type="attribute" target="subtype" select="'letter'"/>
+            </sqf:fix>
+            <sqf:fix id="subtype-postcard">
+                <sqf:description><sqf:title>Set @subtype='postcard'</sqf:title></sqf:description>
+                <sqf:add node-type="attribute" target="subtype" select="'postcard'"/>
+            </sqf:fix>
+            <sqf:fix id="subtype-telegram">
+                <sqf:description><sqf:title>Set @subtype='telegram'</sqf:title></sqf:description>
+                <sqf:add node-type="attribute" target="subtype" select="'telegram'"/>
+            </sqf:fix>
         </rule>
         
     </pattern>    
@@ -285,7 +302,8 @@
             <report test="@key and not(@type)" role="warning">A &lt;<name/>&gt; element must contain a @type attribute.</report>
         </rule>
 
-        <rule context="tei:TEI[@type='dseas-letter']//tei:correspAction//tei:persName/@type">
+        <!-- correspAction: evidence type of persons, places and dates -->
+        <rule context="tei:TEI[@type='dseas-letter']//tei:correspAction//(tei:persName | tei:placeName | tei:date)/@type">
             <let name="allowedValues" value="'source conjecture'"/>
             <assert test=". = tokenize($allowedValues, ' ')">Unexpected value found in attribute @<name/>. A <name/> attribute may contain only the values <xsl:value-of select="tokenize($allowedValues,' ')[not(position()=last())]" separator=", "/> or <xsl:value-of select="tokenize($allowedValues,' ')[last()]"/>.</assert>
         </rule>
@@ -338,6 +356,7 @@
             <report test="@type = preceding-sibling::tei:correspAction/@type">Only one &lt;<name/>&gt; of type '<value-of select="@type"/>' per letter. Add further persons as additional &lt;persName&gt; inside the existing &lt;<name/>&gt;.</report>
             <assert test="(tei:persName | tei:orgName)[normalize-space()]" role="warning"><value-of select="if (@type = 'sent') then 'Sender' else 'Recipient'"/> is missing (&lt;persName&gt; or &lt;orgName&gt;).</assert>
             <report test="count($keys) ne count(distinct-values($keys))">The same person or organisation is listed more than once (<value-of select="distinct-values(for $k in $keys return $k[count($keys[. = $k]) gt 1])"/>).</report>
+            <report test="(tei:persName | tei:orgName)[not(normalize-space(@key))]" role="warning"><value-of select="count((tei:persName | tei:orgName)[not(normalize-space(@key))])"/> &lt;persName&gt;/&lt;orgName&gt; without @key: link to the register or remove empty placeholders.</report>
             <report test="(tei:date | tei:placeName)/following-sibling::*[self::tei:persName or self::tei:orgName]" role="warning">Persons and organisations should come before &lt;date&gt; and &lt;placeName&gt;.</report>
         </rule>
 
@@ -430,6 +449,27 @@
             <report test="contains(., '¬')" role="warning">Ungewöhnliches Vorkommen von Negationszeichen "¬". Möglicherweise eine unverarbeitete Silbentrennung?</report>
             <report test="contains(., '[')" role="warning">Ungewöhnliches Vorkommen von eckiger Klammer "[". Möglicherweise ein unverarbeiteter Kommentar?</report>
             <report test="contains(., ']')" role="warning">Ungewöhnliches Vorkommen von eckiger Klammer "]". Möglicherweise ein unverarbeiteter Kommentar?</report>
+        </rule>
+
+    </pattern>
+
+    <!-- gemination: <g ref="#ngem|#mgem"> holds exactly the single letter n|m (the mark doubles it) -->
+    <pattern id="gemination">
+
+        <rule context="tei:g[@ref = ('#ngem', '#mgem')]">
+            <let name="char" value="substring(@ref, 2, 1)"/>
+            <assert test=". = $char" sqf:fix="g-ref g-content">&lt;g ref="<value-of select="@ref"/>"&gt; must contain exactly '<value-of select="$char"/>' (found '<value-of select="."/>').</assert>
+
+            <!-- content is the other letter: the @ref is wrong -->
+            <sqf:fix id="g-ref" use-when=". = ('n', 'm') and . != substring(@ref, 2, 1)">
+                <sqf:description><sqf:title>Set @ref to '#<value-of select="."/>gem'</sqf:title></sqf:description>
+                <sqf:add node-type="attribute" target="ref" select="'#' || . || 'gem'"/>
+            </sqf:fix>
+            <sqf:fix id="g-content">
+                <sqf:description><sqf:title>Set content to '<value-of select="substring(@ref, 2, 1)"/>'</sqf:title></sqf:description>
+                <sqf:delete match="node()"/>
+                <sqf:add position="last-child" select="substring(@ref, 2, 1)"/>
+            </sqf:fix>
         </rule>
 
     </pattern>
