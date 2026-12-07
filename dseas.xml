@@ -4,7 +4,7 @@
     xsi:schemaLocation="http://www.oxygenxml.com/ns/extension http://www.oxygenxml.com/ns/extension/extensions.xsd">
     <xt:extension id="dseas">
         <xt:location href="dseas.zip"/>
-        <xt:version>0.9.2</xt:version>
+        <xt:version>0.9.3</xt:version>
         <xt:oxy_version>21.0+</xt:oxy_version>
         <xt:type>framework</xt:type>
         <xt:author>cforney</xt:author>
@@ -13,6 +13,19 @@
             <h1>DSE-AS Oxygen Framework</h1>
             <div class="body">
                 <h2>Changelog</h2>
+                <h3>Version 0.9.3</h3>
+                <p>Release date: 08/12/2026</p>
+                <p>Neu:</p>
+                <ul>
+                    <li>Kleine Formen, unsichere Datierung (Zeitraum)</li>
+                    <li>Register-Dialoge, Vorauswahl und Ersetzen von Einträgen</li>
+                </ul>
+                <p>Update:</p>
+                <ul>
+                    <li>Register-Dialoge, Spalten aus der Registerdatei</li>
+                    <li>ODD, geschlossene Wertelisten (TEI, div, fw, seg)</li>
+                    <li>Schematron, Prüfung von Dokumenttyp, div-Typen, Geminationen</li>
+                </ul>
                 <h3>Version 0.9.2</h3>
                 <p>Release date: 25/11/2026</p>
                 <p>Neu:</p>
