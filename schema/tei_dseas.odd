@@ -204,8 +204,41 @@
               <elementRef key="table"/>
             </alternate>
           </content>
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="letterhead"><desc>letter: printed or handwritten letterhead</desc></valItem>
+                <valItem ident="letter"><desc>letter: the letter text</desc></valItem>
+                <valItem ident="back"><desc>letter: reverse side, envelope, address</desc></valItem>
+                <valItem ident="attached"><desc>letter or smallform: attachment, reply</desc></valItem>
+                <valItem ident="smallform"><desc>smallform: the text</desc></valItem>
+                <valItem ident="redactional"><desc>smallform: editorial text of the publisher</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
         </elementSpec>
         
+        <elementSpec ident="fw" module="transcr" mode="change">
+          <attList>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="pageNum"><desc>page number</desc></valItem>
+                <valItem ident="header"><desc>running header</desc></valItem>
+                <valItem ident="continuation"><desc>continuation note (catchword, "Fortsetzung")</desc></valItem>
+                <valItem ident="letterhead"><desc>printed letterhead</desc></valItem>
+                <valItem ident="redactional"><desc>editorial note of the publisher</desc></valItem>
+                <valItem ident="archival"><desc>archival note</desc></valItem>
+              </valList>
+            </attDef>
+            <attDef ident="place" mode="change">
+              <valList type="closed" mode="replace">
+                <valItem ident="top"><desc>at the top of the page</desc></valItem>
+                <valItem ident="bottom"><desc>at the foot of the page</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
         <elementSpec ident="g" module="core" mode="change">
           <attList>
             <attDef ident="ref" mode="change" usage="req">
@@ -300,6 +333,21 @@
                 <valItem ident="smallform"><desc>Smallform</desc></valItem>
                 <valItem ident="travel"><desc>Travel</desc></valItem>
                 <valItem ident="event"><desc>Event</desc></valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <elementSpec ident="seg" module="linking" mode="change">
+          <attList>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="replace">
+                <valItem ident="salute"><desc>salutation inside running text</desc></valItem>
+                <valItem ident="dateline"><desc>dateline inside running text</desc></valItem>
+                <valItem ident="byline"><desc>byline inside running text</desc></valItem>
+                <valItem ident="signed"><desc>signature inside running text</desc></valItem>
+                <valItem ident="postmark"><desc>postmark</desc></valItem>
+                <valItem ident="letterhead"><desc>letterhead inside running text</desc></valItem>
               </valList>
             </attDef>
           </attList>
